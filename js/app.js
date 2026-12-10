@@ -125,7 +125,12 @@ export async function handleSearch() {
           }
         }
 
-        const cacheData = { repo: `${username}/${repoName}`, files: fileData };
+        // ПРАВКА 1: Добавлено сохранение defaultBranch в кеш
+        const cacheData = { 
+          repo: `${username}/${repoName}`, 
+          defaultBranch: defaultBranch, 
+          files: fileData 
+        };
         await saveEmbeddings(cacheKey, cacheData);
         allCachedData.push(cacheData);
 
