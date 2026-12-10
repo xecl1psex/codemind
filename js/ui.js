@@ -36,7 +36,7 @@ export function hideProgress() {
 
 /**
  * Отобразить результаты поиска
- * @param {Array} results — массив объектов {repo, path, functionName, code, similarity}
+ * @param {Array} results — массив объектов {repo, defaultBranch, path, functionName, code, similarity}
  */
 export function displayResults(results) {
   const section = document.getElementById('results-section');
@@ -58,6 +58,9 @@ export function displayResults(results) {
     const similarityPercent = Math.round(result.similarity * 100);
     const language = detectLanguage(result.path);
 
+    // ПРАВКА 3: Используем result.defaultBranch вместо жестко зашитого 'main'
+    const branch = result.defaultBranch || 'main';
+
     return `
       <div class="result-card bg-slate-900/60 border border-slate-800 rounded-xl p-5 fade-in" style="animation-delay: ${index * 0.05}s">
         <div class="flex items-start justify-between mb-3">
@@ -73,7 +76,7 @@ export function displayResults(results) {
             <span class="px-3 py-1 bg-indigo-500/20 text-indigo-300 text-sm font-medium rounded-full">
               ${similarityPercent}% совпадение
             </span>
-            <a href="https://github.com/${result.repo}/blob/main/${result.path}" target="_blank" rel="noopener"
+            <a href="https://github.com/${result.repo}/blob/${branch}/${result.path}" target="_blank" rel="noopener"
                class="github-link text-sm text-slate-400 hover:text-indigo-300 flex items-center gap-1">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.4.6.1.82-.26.82-.58v-2.03c-3.34.73-4.04-1.6-4.04-1.6-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 016 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.82.57A12.01 12.01 0 0024 12.5C24 5.87 18.63.5 12 .5z"/></svg>
               Открыть
