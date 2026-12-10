@@ -64,7 +64,15 @@ export function search(queryEmbedding, cachedEmbeddings, queryText = '', topK = 
           if (matches > 0) sim = Math.min(1, sim + 0.06 * matches);
         }
 
-        results.push({ repo, path, functionName: name, code, similarity: sim });
+        // ПРАВКА 2: Пробрасываем defaultBranch из кеша (или ставим 'main' по умолчанию)
+        results.push({ 
+          repo, 
+          defaultBranch: repoData.defaultBranch || 'main',
+          path, 
+          functionName: name, 
+          code, 
+          similarity: sim 
+        });
       }
     }
   }
