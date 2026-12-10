@@ -23,7 +23,7 @@ async function loadTransformers() {
     const { pipeline, env } = mod;
     env.allowLocalModels = false;
     env.useBrowserCache = true;
-    const ex = await pipeline('feature-extraction', 'Xenova/jina-embeddings-v2-base-code', { quantized: true });
+    const ex = await pipeline('feature-extraction', 'jinaai/jina-embeddings-v2-base-code-int8', { quantized: true });
     return ex;
   } catch (err) {
     console.warn('Transformers.js недоступен, fallback:', err.message);
